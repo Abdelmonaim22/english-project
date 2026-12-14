@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-projector="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Learning — 1AS Academic Research Project</title>
+  <style>
+    /* ================= ACADEMIC DESIGN TOKENS ================= */
+    :root {
+      --bg: #FAF9F6;
+      --bg-alt: #F2EFE9;
+      --surface: #FFFFFF;
+      --text: #181A19;
+      --text-secondary: #434845;
+      --text-muted: #6A706C;
+      --border: #DDD8CE;
+      --border-strong: #B8B2A6;
+
+      --accent: #1E4D3B;
+      --accent-hover: #15382A;
+      --accent-soft: #E9F1ED;
+      --accent-contrast: #FFFFFF;
+
+      --pro: #1E5B42;
+      --pro-bg: #EBF4EF;
+      --con: #8C2D2D;
+      --con-bg: #F8ECEC;
+
+      --font-serif: Georgia, "Times New Roman", Cambria, serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --nav-h: 64px;
+      --scale: 1;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121413;
+      --bg-alt: #181B19;
+      --surface: #1D211F;
+      --text: #ECEBE6;
+      --text-secondary: #B8BEB9;
+      --text-muted: #868D88;
+      --border: #2C322F;
+      --border-strong: #434C47;
+
+      --accent: #55A684;
+      --accent-hover: #6BBE9B;
+      --accent-soft: rgba(85, 166, 132, 0.13);
+      --accent-contrast: #0D1411;
+
+      --pro: #61B893;
+      --pro-bg: rgba(97, 184, 147, 0.12);
+      --con: #E07A7A;
+      --con-bg: rgba(224, 122, 122, 0.12);
+    }
+
+    [data-projector="true"] {
+      --scale: 1.15;
+    }
+
+    /* ================= RESET & BASE ================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--scale));
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: calc(var(--nav-h) + 12px);
+    }
+
+    section.alt-band {
+      background-color: var(--bg-alt);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--text-secondary);
+    }
+
+    /* ================= TOP READING PROGRESS ================= */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background-color: var(--accent);
+      z-index: 1200;
+      transition: width 0.08s linear;
+    }
+
+    /* ================= ARCHITECTURAL STICKY HEADER ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      height: 36px;
+      padding: 0 12px;
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .ctrl-btn.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* ================= SECTION HEADINGS ================= */
+    .sec-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 18px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .sec-index {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .sec-header h2 {
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+    }
+
+    .sec-desc {
+      max-width: 420px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* ================= HERO / COVER PAGE ================= */
+    .cover {
+      padding: 64px 0 72px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .paper-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+
+    .cover h1 {
+      font-size: clamp(2.2rem, 4.3vw, 3.2rem);
+      line-height: 1.16;
+      margin-bottom: 18px;
+    }
+
+    .cover-abstract {
+      font-size: 1.06rem;
+      line-height: 1.75;
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    .cover-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      border: 1px solid var(--accent);
+      padding: 12px 22px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 12px 20px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Ruled Metadata Grid */
+    .meta-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background-color: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .meta-cells {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .meta-cell {
+      padding: 12px 14px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-cell:nth-child(2n) { border-right: none; }
+    .meta-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+    .meta-cell label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-cell .editable {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      border-bottom: 1px dashed transparent;
+      cursor: text;
+    }
+
+    .meta-cell .editable:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    /* Interactive Table of Contents Box */
+    .toc-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+    }
+
+    .toc-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toc-head h3 {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-list li {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-list li:last-child {
+      border-bottom: none;
+    }
+
+    .toc-list a {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 11px 18px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .toc-list a:hover {
+      background-color: var(--accent-soft);
+      padding-left: 22px;
+      color: var(--accent);
+    }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ================= GRAMMAR CONNECTOR TOOLTIPS ================= */
+    .connector {
+      position: relative;
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      border-bottom: 1.5px dotted var(--accent);
+      cursor: help;
+    }
+
+    .connector::after {
+      content: attr(data-note);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--text);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 4px 9px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 20;
+    }
+
+    .connector:hover::after {
+      opacity: 1;
+    }
+
+    /* ================= 01. DEFINITION, FORMATS & TOOLS ================= */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    .paper-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 26px;
+    }
+
+    .panel-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .paper-panel h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .format-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .format-tab {
+      border: none;
+      background-color: var(--bg);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .format-tab:first-child {
+      border-right: 1px solid var(--border);
+    }
+
+    .format-tab.active {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .tool-cell {
+      padding: 22px 20px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tool-icon {
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .tool-cell h4 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .tool-cell p {
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    /* ================= 02. PROS & CONS ================= */
+    .filter-strip {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .filter-btn:last-child { border-right: none; }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .pros-cons-grid.single {
+      grid-template-columns: minmax(0, 740px);
+    }
+
+    .column-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .column-box.pros { border-top: 3px solid var(--pro); }
+    .column-box.cons { border-top: 3px solid var(--con); }
+
+    .column-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .column-box.pros h3 { color: var(--pro); }
+    .column-box.cons h3 { color: var(--con); }
+
+    .academic-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .academic-list li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .academic-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .mark-sign {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .mark-pro { background-color: var(--pro-bg); color: var(--pro); }
+    .mark-con { background-color: var(--con-bg); color: var(--con); }
+
+    /* ================= 03. COMPARISON TABLE ================= */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .table-caption {
+      padding: 12px 18px;
+      background-color: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    table.compare-table th,
+    table.compare-table td {
+      text-align: left;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    table.compare-table thead th {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      background-color: var(--surface);
+      border-bottom: 2px solid var(--accent);
+      color: var(--text);
+    }
+
+    table.compare-table tbody tr:hover {
+      background-color: var(--accent-soft);
+    }
+
+    table.compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .crit-col {
+      font-weight: 700;
+      color: var(--text);
+      width: 22%;
+    }
+
+    /* ================= 04. HIDDEN RISKS ================= */
+    .risks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .risk-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--con);
+      padding: 24px;
+    }
+
+    .risk-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .risk-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--con);
+      background-color: var(--con-bg);
+      padding: 3px 8px;
+    }
+
+    .risk-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .risk-card p {
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+    }
+
+    .risk-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* ================= 05. HOW TO MAKE IT BETTER ================= */
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .solution-col {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      padding: 28px;
+    }
+
+    .solution-col h3 {
+      font-size: 1.24rem;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+    }
+
+    .step-list li {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .step-idx {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      height: 28px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* ================= 06. LIVE SURVEY (DATA JOURNALISM STYLE) ================= */
+    .survey-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 32px;
+    }
+
+    .survey-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .vote-list {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 20px;
+    }
+
+    .vote-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .vote-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .vote-key {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .chart-box {
+      padding-left: 28px;
+      border-left: 1px solid var(--border);
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chart-header span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .chart-header strong {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .bar-row {
+      margin-bottom: 18px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .bar-stat {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .bar-track {
+      height: 12px;
+      background-color: var(--bg-alt);
+      border: 1px solid var(--border);
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.45s ease;
+    }
+
+    .fill-a { background-color: var(--accent); }
+    .fill-b { background-color: #5C6B73; }
+    .fill-c { background-color: #8C6D46; }
+
+    [data-theme="dark"] .fill-b { background-color: #7D9099; }
+    [data-theme="dark"] .fill-c { background-color: #B89463; }
+
+    .survey-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    /* ================= 07. QUIZ & GLOSSARY ================= */
+    .quiz-sheet {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-q {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .quiz-opts {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      padding: 13px 16px;
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .opt-code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .quiz-opt.correct {
+      background-color: var(--pro-bg);
+      border-color: var(--pro);
+      color: var(--pro);
+      font-weight: 600;
+    }
+
+    .quiz-opt.correct .opt-code {
+      background-color: var(--pro);
+      border-color: var(--pro);
+      color: #FFFFFF;
+    }
+
+    .quiz-opt.wrong {
+      background-color: var(--con-bg);
+      border-color: var(--con);
+      color: var(--con);
+    }
+
+    .quiz-opt.wrong .opt-code {
+      background-color: var(--con);
+      border-color: var(--con);
+      color: #FFFFFF;
+    }
+
+    .quiz-fb {
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      border-left: 3px solid transparent;
+    }
+
+    .fb-ok { background-color: var(--pro-bg); color: var(--pro); border-left-color: var(--pro); }
+    .fb-no { background-color: var(--con-bg); color: var(--con); border-left-color: var(--con); }
+
+    /* Glossary Reference Grid */
+    .glossary-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .glossary-toolbar h3 {
+      font-size: 1.35rem;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .term-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .term-card:hover {
+      border-color: var(--accent);
+    }
+
+    .term-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .phonetic {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .audio-btn {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .audio-btn:hover {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .term-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .term-def {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      line-height: 1.55;
+    }
+
+    .term-prompt {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* ================= 08. CONCLUSION ================= */
+    .conclusion-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      padding: 40px 36px;
+    }
+
+    .conclusion-box blockquote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .conclusion-box p {
+      font-size: 1.02rem;
+      max-width: 820px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background-color: var(--surface);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= SPEAKER NOTES DRAWER ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 18, 0.55);
+      z-index: 1500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 100%);
+      background-color: var(--surface);
+      border-left: 1px solid var(--border-strong);
+      z-index: 1600;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-list {
+      overflow-y: auto;
+      display: grid;
+      gap: 14px;
+      padding-right: 4px;
+    }
+
+    .cue-item {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+    }
+
+    .cue-item strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .cue-item p {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .cover-grid, .two-col, .pros-cons-grid, .risks-grid, .solutions-grid, .survey-layout {
+        grid-template-columns: 1fr;
+      }
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+      .glossary-grid { grid-template-columns: repeat(2, 1fr); }
+      .chart-box {
+        padding-left: 0;
+        padding-top: 24px;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+      .sec-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .sec-desc { text-align: left; }
+    }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        position: absolute;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        background-color: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 5%;
+        gap: 10px;
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-flex; }
+      .tools-grid, .glossary-grid, .meta-cells { grid-template-columns: 1fr; }
+      .meta-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .meta-cell:last-child { border-bottom: none; }
+      section { padding: 56px 0; }
+      .conclusion-box { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- ================= HEADER ================= -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#cover" class="brand smooth-link">
+        <span class="brand-tag">1AS</span>
+        <span class="brand-title">E-Learning Project</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#definition" class="smooth-link" data-sec="definition">Definition</a></li>
+        <li><a href="#pros-cons" class="smooth-link" data-sec="pros-cons">Pros &amp; Cons</a></li>
+        <li><a href="#comparison" class="smooth-link" data-sec="comparison">Comparison</a></li>
+        <li><a href="#risks" class="smooth-link" data-sec="risks">Risks</a></li>
+        <li><a href="#solutions" class="smooth-link" data-sec="solutions">Solutions</a></li>
+        <li><a href="#survey" class="smooth-link" data-sec="survey">Survey</a></li>
+        <li><a href="#quiz-glossary" class="smooth-link" data-sec="quiz-glossary">Quiz</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button class="ctrl-btn" id="projectorBtn" type="button" title="Increase font size for Data Show">A+</button>
+        <button class="ctrl-btn" id="notesBtn" type="button" title="Oral Presentation Notes (Shortcut: N)">Notes</button>
+        <button class="ctrl-btn" id="themeBtn" type="button" aria-label="Toggle Dark Mode">Dark</button>
+        <button class="ctrl-btn menu-btn" id="menuBtn" type="button" aria-label="Open Navigation">Menu</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= COVER PAGE ================= -->
+  <header class="cover" id="cover">
+    <div class="container cover-grid">
+      <div>
+        <div class="paper-kicker">Unit 1: Getting Through • First Year Secondary (1AS)</div>
+        <h1>E-Learning: Opportunities, Risks, and the Future of Education</h1>
+        <p class="cover-abstract">
+          A structured academic overview examining how digital education works, its real advantages and daily limits, how it compares to traditional schooling, its hidden risks, and practical ways to make it more effective for students.
+        </p>
+
+        <div class="cover-actions">
+          <a href="#definition" class="btn-primary smooth-link">Begin Reading &darr;</a>
+          <a href="#quiz-glossary" class="btn-outline smooth-link">Go to Class Quiz</a>
+        </div>
+
+        <div class="meta-box">
+          <div class="meta-bar">
+            <span>Project Identification</span>
+            <span>Click any field to edit</span>
+          </div>
+          <div class="meta-cells">
+            <div class="meta-cell">
+              <label>Prepared By</label>
+              <span class="editable" contenteditable="true" data-key="student">Student / Group Name</span>
+            </div>
+            <div class="meta-cell">
+              <label>Class &amp; Stream</label>
+              <span class="editable" contenteditable="true" data-key="class">1AS — Scientific / Literary</span>
+            </div>
+            <div class="meta-cell">
+              <label>Institution</label>
+              <span class="editable" contenteditable="true" data-key="school">Your High School Name</span>
+            </div>
+            <div class="meta-cell">
+              <label>Supervised By</label>
+              <span class="editable" contenteditable="true" data-key="teacher">Mr. / Mrs. Teacher Name</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Academic Table of Contents -->
+      <aside class="toc-box" aria-label="Table of Contents">
+        <div class="toc-head">
+          <h3>Table of Contents</h3>
+          <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">8 Sections</span>
+        </div>
+        <ol class="toc-list">
+          <li><a href="#definition" class="smooth-link"><span class="toc-num">01</span> What is E-Learning &amp; Platforms</a></li>
+          <li><a href="#pros-cons" class="smooth-link"><span class="toc-num">02</span> Advantages &amp; Disadvantages</a></li>
+          <li><a href="#comparison" class="smooth-link"><span class="toc-num">03</span> Traditional vs. E-Learning</a></li>
+          <li><a href="#risks" class="smooth-link"><span class="toc-num">04</span> Hidden Risks &amp; Dangers</a></li>
+          <li><a href="#solutions" class="smooth-link"><span class="toc-num">05</span> How to Make E-Learning Better</a></li>
+          <li><a href="#survey" class="smooth-link"><span class="toc-num">06</span> Live Classroom Mini-Survey</a></li>
+          <li><a href="#quiz-glossary" class="smooth-link"><span class="toc-num">07</span> Class Quiz &amp; Key Glossary</a></li>
+          <li><a href="#conclusion" class="smooth-link"><span class="toc-num">08</span> Conclusion: Blended Learning</a></li>
+        </ol>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 01. DEFINITION & TOOLS ================= -->
+    <section id="definition" class="alt-band">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-index">Section 01</span>
+            <h2>What is E-Learning?</h2>
+          </div>
+          <p class="sec-desc">Core definition, the two main delivery formats, and widely used digital platforms.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="paper-panel">
+            <span class="panel-label">1.1 Definition</span>
+            <h3>Education Through Digital Networks</h3>
+            <p style="margin-bottom:12px;">
+              <strong>E-Learning</strong> (Electronic Learning) refers to using the Internet, computers, tablets, or smartphones
+              <span class="connector" data-note="Purpose Connector (1AS)">in order to</span>
+              access courses, review lessons, and communicate with teachers outside a physical classroom.
+            </p>
+            <p>
+              Today, secondary students rely on online platforms
+              <span class="connector" data-note="Correlative Conjunction">both</span>
+              to reinforce their school subjects
+              <span class="connector" data-note="Correlative Conjunction">and</span>
+              to learn practical skills such as foreign languages and programming.
+            </p>
+          </div>
+
+          <div class="paper-panel">
+            <span class="panel-label">1.2 Main Formats</span>
+            <div class="format-tabs" role="tablist">
+              <button class="format-tab active" data-fmt="sync" type="button">Synchronous (Live)</button>
+              <button class="format-tab" data-fmt="async" type="button">Asynchronous (Recorded)</button>
+            </div>
+            <div id="fmtSync">
+              <h3>Real-Time Virtual Classes</h3>
+              <p>
+                Teachers and learners connect online at the same scheduled hour via video calls. Students ask questions directly, participate in discussions, and receive instant answers.
+              </p>
+            </div>
+            <div id="fmtAsync" class="hidden">
+              <h3>Self-Paced Recorded Courses</h3>
+              <p>
+                Lessons are uploaded as recorded videos, PDF handouts, and exercises. Students choose when to study and can pause or repeat difficult explanations at their own speed.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-cell">
+            <span class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            </span>
+            <h4>Zoom &amp; Google Meet</h4>
+            <p>Live interactive video classes with screen sharing, digital whiteboards, and group rooms.</p>
+          </div>
+
+          <div class="tool-cell">
+            <span class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </span>
+            <h4>YouTube Education</h4>
+            <p>Free library of recorded lessons, exam reviews, and visual scientific demonstrations.</p>
+          </div>
+
+          <div class="tool-cell">
+            <span class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <h4>Google Classroom</h4>
+            <p>Structured space where teachers distribute PDFs, collect homework, and post grades.</p>
+          </div>
+
+          <div class="tool-cell">
+            <span class="tool-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </span>
+            <h4>Practice Apps</h4>
+            <p>Tools like Duolingo and Quizlet build vocabulary and grammar through daily short drills.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02. PROS & CONS ================= -->
+    <section id="pros-cons">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-index">Section 02</span>
+            <h2>Advantages &amp; Disadvantages</h2>
+          </div>
+          <p class="sec-desc">A balanced view of daily benefits alongside practical obstacles students face.</p>
+        </div>
+
+        <div class="filter-strip" role="tablist">
+          <button class="filter-btn active" data-view="both" type="button">Side-by-Side</button>
+          <button class="filter-btn" data-view="pros" type="button">Advantages Only</button>
+          <button class="filter-btn" data-view="cons" type="button">Disadvantages Only</button>
+        </div>
+
+        <div class="pros-cons-grid" id="prosConsGrid">
+          <div class="column-box pros" id="prosCol">
+            <h3>Advantages (Pros)</h3>
+            <ul class="academic-list">
+              <li>
+                <span class="mark-sign mark-pro">+</span>
+                <div><strong>Time &amp; Place Flexibility:</strong> Learners study from home or anywhere without fixed travel hours.</div>
+              </li>
+              <li>
+                <span class="mark-sign mark-pro">+</span>
+                <div><strong>Lower Financial Cost:</strong> Reduces spending on daily transport, printed textbooks, and extra classes.</div>
+              </li>
+              <li>
+                <span class="mark-sign mark-pro">+</span>
+                <div><strong>Self-Paced Review:</strong> <span class="connector" data-note="Addition Connector">Besides</span>, students can pause and replay hard explanations until they fully understand.</div>
+              </li>
+              <li>
+                <span class="mark-sign mark-pro">+</span>
+                <div><strong>Wide Access to Resources:</strong> Instant reach to qualified teachers, PDF summaries, and interactive tests worldwide.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="column-box cons" id="consCol">
+            <h3>Disadvantages (Cons)</h3>
+            <ul class="academic-list">
+              <li>
+                <span class="mark-sign mark-con">&minus;</span>
+                <div><strong>Technical &amp; Internet Barriers:</strong> <span class="connector" data-note="Contrast Connector">However</span>, slow Internet or lack of a personal device can interrupt lessons.</div>
+              </li>
+              <li>
+                <span class="mark-sign mark-con">&minus;</span>
+                <div><strong>Frequent Distractions:</strong> Phone notifications and social media easily pull attention away from studying.</div>
+              </li>
+              <li>
+                <span class="mark-sign mark-con">&minus;</span>
+                <div><strong>Limited Practical Labs:</strong> Science experiments and hands-on workshops are difficult to perform through a screen.</div>
+              </li>
+              <li>
+                <span class="mark-sign mark-con">&minus;</span>
+                <div><strong>Requires High Self-Discipline:</strong> Without a teacher physically present, some students postpone homework.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03. TRADITIONAL VS E-LEARNING ================= -->
+    <section id="comparison" class="alt-band">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-index">Section 03</span>
+            <h2>Traditional Classroom vs. E-Learning</h2>
+          </div>
+          <p class="sec-desc">Direct structural comparison across six essential educational criteria.</p>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-caption">Table 01 — Comparative Analysis of Learning Environments</div>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Criterion</th>
+                <th>Traditional Classroom</th>
+                <th>E-Learning (Online)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="crit-col">Location &amp; Schedule</td>
+                <td>Fixed school building and strict daily timetable.</td>
+                <td>Accessible anywhere with flexible hours (24/7).</td>
+              </tr>
+              <tr>
+                <td class="crit-col">Cost &amp; Materials</td>
+                <td>Transport costs, paper notebooks, and printed textbooks.</td>
+                <td>Digital PDFs and free videos; main cost is Internet &amp; device.</td>
+              </tr>
+              <tr>
+                <td class="crit-col">Learning Pace</td>
+                <td>One uniform speed for the entire classroom.</td>
+                <td>Individual pace: pause, rewind, or accelerate lessons.</td>
+              </tr>
+              <tr>
+                <td class="crit-col">Human Interaction</td>
+                <td>Direct face-to-face communication and teamwork.</td>
+                <td>Virtual via video, microphone, and text chat.</td>
+              </tr>
+              <tr>
+                <td class="crit-col">Focus &amp; Discipline</td>
+                <td>Guided directly by the teacher inside the room.</td>
+                <td>Depends heavily on the student's personal responsibility.</td>
+              </tr>
+              <tr>
+                <td class="crit-col">Accessibility During Absence</td>
+                <td>Missed classes are hard to recover without classmates' notes.</td>
+                <td>Recorded lessons remain available even if a student is sick.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04. HIDDEN RISKS ================= -->
+    <section id="risks">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-index">Section 04</span>
+            <h2>Hidden Risks &amp; Long-Term Dangers</h2>
+          </div>
+          <p class="sec-desc">Beyond minor technical obstacles, unmanaged online study introduces four serious risks.</p>
+        </div>
+
+        <div class="risks-grid">
+          <article class="risk-card">
+            <div class="risk-top">
+              <span class="risk-num">RISK 01</span>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">PHYSICAL HEALTH</span>
+            </div>
+            <h3>Eye Strain &amp; Poor Posture</h3>
+            <p>
+              Spending long hours staring at bright screens causes dry eyes, headaches, neck pain, and poor sleep quality when studying late at night.
+            </p>
+            <div class="risk-note"><strong>Impact:</strong> Lower physical energy and reduced concentration during exams.</div>
+          </article>
+
+          <article class="risk-card">
+            <div class="risk-top">
+              <span class="risk-num">RISK 02</span>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">CYBERSECURITY</span>
+            </div>
+            <h3>Privacy &amp; Unsafe Platforms</h3>
+            <p>
+              Unverified study websites and fake download links can expose students to viruses, stolen accounts, or misuse of personal information.
+            </p>
+            <div class="risk-note"><strong>Impact:</strong> Compromised devices and loss of personal or school data.</div>
+          </article>
+
+          <article class="risk-card">
+            <div class="risk-top">
+              <span class="risk-num">RISK 03</span>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">ACADEMIC INTEGRITY</span>
+            </div>
+            <h3>Cheating &amp; Over-Reliance</h3>
+            <p>
+              Easy copy-pasting from the Internet or relying blindly on automated answers weakens critical thinking and prevents genuine understanding.
+            </p>
+            <div class="risk-note"><strong>Impact:</strong> High homework marks but weak performance in real written exams.</div>
+          </article>
+
+          <article class="risk-card">
+            <div class="risk-top">
+              <span class="risk-num">RISK 04</span>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">PSYCHOLOGICAL</span>
+            </div>
+            <h3>Social Isolation</h3>
+            <p>
+              Replacing school life completely with screens reduces real friendships, weakens speaking confidence, and increases feelings of loneliness.
+            </p>
+            <div class="risk-note"><strong>Impact:</strong> Slower development of teamwork and real-world communication skills.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05. HOW TO MAKE IT BETTER ================= -->
+    <section id="solutions" class="alt-band">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-index">Section 05</span>
+            <h2>How Can We Make E-Learning Better?</h2>
+          </div>
+          <p class="sec-desc">Practical improvements divided between student habits and institutional upgrades.</p>
+        </div>
+
+        <div class="solutions-grid">
+          <div class="solution-col">
+            <span class="panel-label">Part A — Student Responsibility</span>
+            <h3>Smarter Digital Study Habits</h3>
+            <ul class="step-list">
+              <li>
+                <span class="step-idx">01</span>
+                <div><strong>Protect Focus:</strong> Turn off social media notifications and keep only the study tab open during lessons.</div>
+              </li>
+              <li>
+                <span class="step-idx">02</span>
+                <div><strong>Write Notes by Hand:</strong> Summarizing online videos in a paper notebook improves memory far better than passive watching.</div>
+              </li>
+              <li>
+                <span class="step-idx">03</span>
+                <div><strong>Follow the 20-20-20 Rule:</strong> Every 20 minutes, look 20 feet away for 20 seconds to protect eyesight.</div>
+              </li>
+              <li>
+                <span class="step-idx">04</span>
+                <div><strong>Verify Sources:</strong> Use trusted educational platforms and never share passwords on unknown websites.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="solution-col">
+            <span class="panel-label">Part B — Schools &amp; Platforms</span>
+            <h3>Stronger Educational Systems</h3>
+            <ul class="step-list">
+              <li>
+                <span class="step-idx">01</span>
+                <div><strong>Offline Download Mode:</strong> Allow students to download lightweight videos and PDFs so weak Internet never stops learning.</div>
+              </li>
+              <li>
+                <span class="step-idx">02</span>
+                <div><strong>Short Interactive Lessons:</strong> Replace 2-hour lectures with clear 15-minute modules followed by quick practice questions.</div>
+              </li>
+              <li>
+                <span class="step-idx">03</span>
+                <div><strong>Equal Digital Access:</strong> Equip school computer rooms and libraries for students who lack devices at home.</div>
+              </li>
+              <li>
+                <span class="step-idx">04</span>
+                <div><strong>Adopt Blended Learning:</strong> Combine classroom teaching with online review tools instead of replacing real schools.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06. LIVE CLASSROOM MINI-SURVEY ================= -->
+    <section id="survey">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-index">Section 06</span>
+            <h2>Live Classroom Mini-Survey</h2>
+          </div>
+          <p class="sec-desc">Record classmate responses live during the presentation using clicks or keys 1, 2, 3.</p>
+        </div>
+
+        <div class="survey-panel">
+          <div class="survey-layout">
+            <div>
+              <span class="panel-label">Poll Question</span>
+              <h3 style="font-size:1.35rem;margin-bottom:8px;">Which learning model works best for high school students?</h3>
+              <p style="font-size:0.92rem;">Click an option to register each student's vote. Counts save automatically.</p>
+
+              <div class="vote-list">
+                <button class="vote-btn" data-vote="online" type="button">
+                  <span>Full E-Learning (100% Online)</span>
+                  <span class="vote-key">Key 1 • +1</span>
+                </button>
+                <button class="vote-btn" data-vote="traditional" type="button">
+                  <span>Traditional Classroom Only</span>
+                  <span class="vote-key">Key 2 • +1</span>
+                </button>
+                <button class="vote-btn" data-vote="blended" type="button">
+                  <span>Blended Learning (School + Online)</span>
+                  <span class="vote-key">Key 3 • +1</span>
+                </button>
+              </div>
+
+              <div class="survey-foot">
+                <strong id="surveyLead" style="color:var(--accent);">Leading: Blended Learning</strong>
+                <div style="display:flex;gap:8px;">
+                  <button class="ctrl-btn" id="undoBtn" type="button">Undo</button>
+                  <button class="ctrl-btn" id="resetBtn" type="button">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <div class="chart-header">
+                <span>Fig. 01 — Class Response Distribution</span>
+                <strong id="totalLabel">n = 0</strong>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Blended Learning (Both)</span>
+                  <span class="bar-stat" id="stat-blended">0 votes (0%)</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-a" id="bar-blended"></div></div>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Traditional Classroom</span>
+                  <span class="bar-stat" id="stat-traditional">0 votes (0%)</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-b" id="bar-traditional"></div></div>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Full E-Learning Only</span>
+                  <span class="bar-stat" id="stat-online">0 votes (0%)</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-c" id="bar-online"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 07. QUIZ & ACADEMIC GLOSSARY ================= -->
+    <section id="quiz-glossary" class="alt-band">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-index">Section 07</span>
+            <h2>Class Quiz &amp; Key Glossary</h2>
+          </div>
+          <p class="sec-desc">Five comprehension questions followed by six core academic terms with audio pronunciation.</p>
+        </div>
+
+        <!-- Interactive Exam Sheet -->
+        <div class="quiz-sheet">
+          <div id="quizActive">
+            <div class="quiz-top">
+              <span id="qCounter">QUESTION 01 / 05</span>
+              <span id="qScore">SCORE: 0</span>
+            </div>
+            <div class="quiz-q" id="qText"></div>
+            <div class="quiz-opts" id="qOpts"></div>
+            <div class="quiz-fb hidden" id="qFb"></div>
+            <button class="btn-primary hidden" id="nextQBtn" type="button">Next Question &rarr;</button>
+          </div>
+
+          <div id="quizResult" class="hidden" style="text-align:center;padding:16px 0;">
+            <span class="panel-label">Assessment Complete</span>
+            <h3 id="finalScore" style="font-size:2.4rem;color:var(--accent);margin-bottom:8px;">0 / 5</h3>
+            <p id="finalRemark" style="font-size:1.05rem;font-weight:600;color:var(--text);margin-bottom:20px;"></p>
+            <button class="btn-primary" id="restartQuizBtn" type="button">Retake Quiz</button>
+          </div>
+        </div>
+
+        <!-- Glossary -->
+        <div class="glossary-toolbar">
+          <h3>Key Vocabulary Reference</h3>
+          <button class="ctrl-btn" id="toggleAllDefs" type="button">Reveal All Definitions</button>
+        </div>
+
+        <div class="glossary-grid" id="glossaryGrid">
+          <article class="term-card" tabindex="0">
+            <div class="term-top">
+              <span class="phonetic">/ˈsɪŋ.krə.nəs/</span>
+              <button class="audio-btn" data-word="Synchronous" type="button" title="Pronounce">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+            </div>
+            <h4>Synchronous</h4>
+            <div class="term-prompt">Click to show definition</div>
+            <p class="term-def hidden">Live online learning where teachers and students interact at the exact same scheduled time.</p>
+          </article>
+
+          <article class="term-card" tabindex="0">
+            <div class="term-top">
+              <span class="phonetic">/eɪˈsɪŋ.krə.nəs/</span>
+              <button class="audio-btn" data-word="Asynchronous" type="button" title="Pronounce">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+            </div>
+            <h4>Asynchronous</h4>
+            <div class="term-prompt">Click to show definition</div>
+            <p class="term-def hidden">Self-paced learning using recorded videos and files that students access whenever they choose.</p>
+          </article>
+
+          <article class="term-card" tabindex="0">
+            <div class="term-top">
+              <span class="phonetic">/ˌflek.səˈbɪl.ə.ti/</span>
+              <button class="audio-btn" data-word="Flexibility" type="button" title="Pronounce">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+            </div>
+            <h4>Flexibility</h4>
+            <div class="term-prompt">Click to show definition</div>
+            <p class="term-def hidden">The freedom to choose your preferred time, location, and speed while studying.</p>
+          </article>
+
+          <article class="term-card" tabindex="0">
+            <div class="term-top">
+              <span class="phonetic">/ˈsaɪ.bə sɪˈkjʊə.rə.ti/</span>
+              <button class="audio-btn" data-word="Cybersecurity" type="button" title="Pronounce">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+            </div>
+            <h4>Cybersecurity</h4>
+            <div class="term-prompt">Click to show definition</div>
+            <p class="term-def hidden">Protecting computers, accounts, and personal data from online threats and unsafe websites.</p>
+          </article>
+
+          <article class="term-card" tabindex="0">
+            <div class="term-top">
+              <span class="phonetic">/ɪnˈteɡ.rə.ti/</span>
+              <button class="audio-btn" data-word="Academic Integrity" type="button" title="Pronounce">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+            </div>
+            <h4>Academic Integrity</h4>
+            <div class="term-prompt">Click to show definition</div>
+            <p class="term-def hidden">Being honest in schoolwork by studying genuinely and avoiding cheating or copying.</p>
+          </article>
+
+          <article class="term-card" tabindex="0">
+            <div class="term-top">
+              <span class="phonetic">/ˈblen.dɪd ˈlɜː.nɪŋ/</span>
+              <button class="audio-btn" data-word="Blended Learning" type="button" title="Pronounce">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+            </div>
+            <h4>Blended Learning</h4>
+            <div class="term-prompt">Click to show definition</div>
+            <p class="term-def hidden">A balanced model combining traditional classroom teaching with modern online tools.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 08. CONCLUSION ================= -->
+    <section id="conclusion">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-index">Section 08</span>
+            <h2>Conclusion</h2>
+          </div>
+          <p class="sec-desc">Synthesis of findings and the recommended path forward.</p>
+        </div>
+
+        <div class="conclusion-box">
+          <blockquote>
+            "E-learning is not meant to replace teachers or schools; it is meant to strengthen education when used with discipline and balance."
+          </blockquote>
+          <p>
+            To sum up, E-learning brings major advantages in flexibility, cost savings, and access to knowledge.
+            However, its limits and long-term risks—such as eye strain, distractions, and social isolation—prove that real classrooms remain essential.
+            <span class="connector" data-note="Result Connector">Therefore</span>, the most effective system for the future is
+            <strong>Blended Learning</strong>, uniting face-to-face guidance with smart digital tools.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>1AS English Project — Unit 1: Getting Through</strong> &middot; Topic: E-Learning (Offline Ready)
+      </div>
+      <a href="#cover" class="ctrl-btn smooth-link" style="text-decoration:none;">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- ================= SPEAKER NOTES DRAWER ================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="notesDrawer" role="dialog" aria-modal="true" aria-label="Oral Presentation Notes">
+    <div class="drawer-head">
+      <div>
+        <h3 style="font-size:1.15rem;">Oral Presentation Script</h3>
+        <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">Shortcut: Press N • Esc to close</span>
+      </div>
+      <button class="ctrl-btn" id="closeNotes" type="button">Close</button>
+    </div>
+
+    <div class="drawer-list">
+      <div class="cue-item">
+        <strong>01 • Opening</strong>
+        <p>"Good morning teacher, good morning classmates. Today we present our research project on E-Learning: its benefits, risks, and how to improve it."</p>
+      </div>
+      <div class="cue-item">
+        <strong>02 • Definition &amp; Formats</strong>
+        <p>"E-learning means using the Internet in order to study outside a traditional classroom. It includes live synchronous classes like Zoom and recorded asynchronous lessons like YouTube."</p>
+      </div>
+      <div class="cue-item">
+        <strong>03 • Pros, Cons &amp; Comparison</strong>
+        <p>"Online education offers flexibility and saves money. However, traditional classrooms still lead in real interaction, practical labs, and discipline."</p>
+      </div>
+      <div class="cue-item">
+        <strong>04 • Risks &amp; Solutions</strong>
+        <p>"Long screen hours, cyber risks, and cheating are real dangers. We can make E-learning better by taking notes by hand, resting our eyes, and supporting offline access."</p>
+      </div>
+      <div class="cue-item">
+        <strong>05 • Class Activity &amp; Closing</strong>
+        <p>"Let's vote live in our class survey and try a short 5-question quiz. In conclusion, Blended Learning is the best path forward. Thank you for listening!"</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const store = {
+      get(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? JSON.parse(val) : fallback;
+        } catch { return fallback; }
+      },
+      set(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+      }
+    };
+
+    // 1. SMOOTH SCROLL ON ALL JUMP BUTTONS & LINKS (WITH EXACT HEADER OFFSET)
+    const navHeight = 64;
+    const navLinksWrap = document.getElementById("navLinks");
+
+    document.querySelectorAll(".smooth-link").forEach(link => {
+      link.addEventListener("click", e => {
+        const href = link.getAttribute("href");
+        if (!href || !href.startsWith("#")) return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        navLinksWrap.classList.remove("open");
+        const topPos = target.getBoundingClientRect().top + window.scrollY - navHeight;
+        window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
+      });
+    });
+
+    // 2. READING PROGRESS BAR & ACTIVE SECTION SCROLL SPY
+    const progressBar = document.getElementById("progressBar");
+    const spyLinks = document.querySelectorAll(".nav-links a");
+    const mainSections = document.querySelectorAll("main section");
+
+    window.addEventListener("scroll", () => {
+      const el = document.documentElement;
+      const pct = (el.scrollTop / (el.scrollHeight - el.clientHeight)) * 100;
+      progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }, { passive: true });
+
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          spyLinks.forEach(a => a.classList.toggle("active", a.dataset.sec === id));
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+
+    mainSections.forEach(s => spy.observe(s));
+
+    // 3. LIGHT / DARK THEME & PROJECTOR MODE
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById("themeBtn");
+    const projectorBtn = document.getElementById("projectorBtn");
+
+    function setTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      themeBtn.textContent = theme === "dark" ? "Light" : "Dark";
+      store.set("acad_theme", theme);
+    }
+    setTheme(store.get("acad_theme", "light"));
+    themeBtn.addEventListener("click", () => {
+      setTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    let projMode = store.get("acad_projector", false);
+    function setProjector(state) {
+      projMode = state;
+      htmlEl.setAttribute("data-projector", state ? "true" : "false");
+      projectorBtn.classList.toggle("is-active", state);
+      store.set("acad_projector", state);
+    }
+    setProjector(projMode);
+    projectorBtn.addEventListener("click", () => setProjector(!projMode));
+
+    // Mobile Menu
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      navLinksWrap.classList.toggle("open");
+    });
+
+    // 4. EDITABLE COVER METADATA
+    const savedMeta = store.get("acad_meta", {});
+    document.querySelectorAll(".editable").forEach(field => {
+      const k = field.dataset.key;
+      if (savedMeta[k]) field.textContent = savedMeta[k];
+      field.addEventListener("input", () => {
+        savedMeta[k] = field.textContent.trim();
+        store.set("acad_meta", savedMeta);
+      });
+    });
+
+    // 5. SYNCHRONOUS / ASYNCHRONOUS TABS
+    const formatTabs = document.querySelectorAll(".format-tab");
+    const fmtSync = document.getElementById("fmtSync");
+    const fmtAsync = document.getElementById("fmtAsync");
+    formatTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        formatTabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const isSync = tab.dataset.fmt === "sync";
+        fmtSync.classList.toggle("hidden", !isSync);
+        fmtAsync.classList.toggle("hidden", isSync);
+      });
+    });
+
+    // 6. PROS & CONS FILTER
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const prosConsGrid = document.getElementById("prosConsGrid");
+    const prosCol = document.getElementById("prosCol");
+    const consCol = document.getElementById("consCol");
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const v = btn.dataset.view;
+        prosCol.classList.toggle("hidden", v === "cons");
+        consCol.classList.toggle("hidden", v === "pros");
+        prosConsGrid.classList.toggle("single", v !== "both");
+      });
+    });
+
+    // 7. LIVE CLASSROOM SURVEY
+    let poll = store.get("acad_poll_v1", { online: 2, traditional: 3, blended: 7 });
+    let pollHistory = [];
+
+    function renderPoll() {
+      const total = poll.online + poll.traditional + poll.blended;
+      document.getElementById("totalLabel").textContent = `n = ${total}`;
+
+      ["blended", "traditional", "online"].forEach(k => {
+        const c = poll[k];
+        const pct = total === 0 ? 0 : Math.round((c / total) * 100);
+        document.getElementById(`stat-${k}`).textContent = `${c} votes (${pct}%)`;
+        document.getElementById(`bar-${k}`).style.width = `${pct}%`;
+      });
+
+      const lead = document.getElementById("surveyLead");
+      if (total === 0) {
+        lead.textContent = "Awaiting classroom votes";
+      } else {
+        const names = { blended: "Blended Learning", traditional: "Traditional Classroom", online: "Full E-Learning" };
+        const top = ["blended", "traditional", "online"].reduce((a, b) => (poll[a] >= poll[b] ? a : b));
+        lead.textContent = `Leading: ${names[top]}`;
+      }
+    }
+
+    function addVote(choice) {
+      poll[choice]++;
+      pollHistory.push(choice);
+      store.set("acad_poll_v1", poll);
+      renderPoll();
+    }
+
+    document.querySelectorAll(".vote-btn").forEach(b => {
+      b.addEventListener("click", () => addVote(b.dataset.vote));
+    });
+
+    document.getElementById("undoBtn").addEventListener("click", () => {
+      const prev = pollHistory.pop();
+      if (prev && poll[prev] > 0) {
+        poll[prev]--;
+        store.set("acad_poll_v1", poll);
+        renderPoll();
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      poll = { online: 0, traditional: 0, blended: 0 };
+      pollHistory = [];
+      store.set("acad_poll_v1", poll);
+      renderPoll();
+    });
+
+    renderPoll();
+
+    // 8. INTERACTIVE 5-QUESTION QUIZ
+    const quizData = [
+      {
+        q: "What is the main difference between Synchronous and Asynchronous E-learning?",
+        opts: [
+          "Synchronous is live in real time; Asynchronous is self-paced and recorded",
+          "Synchronous uses printed books; Asynchronous uses classrooms",
+          "They mean exactly the same thing",
+          "Asynchronous requires a teacher in the same room"
+        ],
+        ans: 0,
+        note: "Synchronous classes happen live (e.g., Zoom), while Asynchronous lessons are recorded."
+      },
+      {
+        q: "Which of the following is a long-term RISK of unmanaged E-learning?",
+        opts: [
+          "Saving transport costs",
+          "Eye strain, poor posture, and social isolation",
+          "Replaying difficult explanations",
+          "Accessing free exam reviews"
+        ],
+        ans: 1,
+        note: "Excessive screen time and isolation are key health and psychological risks."
+      },
+      {
+        q: "Why is 'over-reliance on online answers' considered a serious academic risk?",
+        opts: [
+          "It makes the Internet slower",
+          "It weakens critical thinking and harms real exam performance",
+          "It improves handwriting speed",
+          "It replaces digital PDFs"
+        ],
+        ans: 1,
+        note: "Copying answers blindly prevents genuine understanding."
+      },
+      {
+        q: "Which practical habit helps students protect their eyes during online study?",
+        opts: [
+          "Studying in complete darkness",
+          "Increasing screen brightness to 100%",
+          "Following the 20-20-20 visual break rule",
+          "Never blinking during video calls"
+        ],
+        ans: 2,
+        note: "Every 20 minutes, looking 20 feet away for 20 seconds reduces eye fatigue."
+      },
+      {
+        q: "According to the conclusion, what is the most balanced model for the future?",
+        opts: [
+          "Closing all physical high schools",
+          "Banning computers from education",
+          "Blended Learning (combining classrooms with online tools)",
+          "Studying only through social media"
+        ],
+        ans: 2,
+        note: "Blended Learning keeps human interaction while benefiting from digital tools."
+      }
+    ];
+
+    let curQ = 0, score = 0, locked = false;
+    const qCounter = document.getElementById("qCounter");
+    const qScore = document.getElementById("qScore");
+    const qText = document.getElementById("qText");
+    const qOpts = document.getElementById("qOpts");
+    const qFb = document.getElementById("qFb");
+    const nextQBtn = document.getElementById("nextQBtn");
+    const quizActive = document.getElementById("quizActive");
+    const quizResult = document.getElementById("quizResult");
+
+    function loadQuiz() {
+      locked = false;
+      const item = quizData[curQ];
+      qCounter.textContent = `QUESTION 0${curQ + 1} / 0${quizData.length}`;
+      qScore.textContent = `SCORE: ${score}`;
+      qText.textContent = item.q;
+      qFb.className = "quiz-fb hidden";
+      nextQBtn.classList.add("hidden");
+      qOpts.innerHTML = "";
+
+      const codes = ["A", "B", "C", "D"];
+      item.opts.forEach((text, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "quiz-opt";
+        b.innerHTML = `<span class="opt-code">${codes[idx]}</span><span>${text}</span>`;
+        b.addEventListener("click", () => handleAnswer(idx, b));
+        qOpts.appendChild(b);
+      });
+    }
+
+    function handleAnswer(choice, btn) {
+      if (locked) return;
+      locked = true;
+      const item = quizData[curQ];
+      const all = qOpts.querySelectorAll(".quiz-opt");
+      all.forEach(b => (b.disabled = true));
+
+      if (choice === item.ans) {
+        score++;
+        btn.classList.add("correct");
+        qFb.className = "quiz-fb fb-ok";
+        qFb.textContent = `Correct — ${item.note}`;
+      } else {
+        btn.classList.add("wrong");
+        all[item.ans].classList.add("correct");
+        qFb.className = "quiz-fb fb-no";
+        qFb.textContent = `Incorrect — ${item.note}`;
+      }
+
+      qScore.textContent = `SCORE: ${score}`;
+      nextQBtn.textContent = curQ === quizData.length - 1 ? "View Final Score →" : "Next Question →";
+      nextQBtn.classList.remove("hidden");
+    }
+
+    nextQBtn.addEventListener("click", () => {
+      curQ++;
+      if (curQ < quizData.length) {
+        loadQuiz();
+      } else {
+        quizActive.classList.add("hidden");
+        quizResult.classList.remove("hidden");
+        document.getElementById("finalScore").textContent = `${score} / ${quizData.length}`;
+        const msg = score === 5
+          ? "Excellent mastery of the topic."
+          : score >= 3
+          ? "Solid understanding — well done."
+          : "Good effort — review the sections above and try again.";
+        document.getElementById("finalRemark").textContent = msg;
+      }
+    });
+
+    document.getElementById("restartQuizBtn").addEventListener("click", () => {
+      curQ = 0; score = 0;
+      quizResult.classList.add("hidden");
+      quizActive.classList.remove("hidden");
+      loadQuiz();
+    });
+
+    loadQuiz();
+
+    // 9. GLOSSARY CLICK-TO-REVEAL & OFFLINE PRONUNCIATION
+    const termCards = document.querySelectorAll(".term-card");
+    const toggleAllBtn = document.getElementById("toggleAllDefs");
+    let allRevealed = false;
+
+    function setCardState(card, open) {
+      card.querySelector(".term-def").classList.toggle("hidden", !open);
+      card.querySelector(".term-prompt").classList.toggle("hidden", open);
+    }
+
+    termCards.forEach(card => {
+      card.addEventListener("click", () => {
+        const isHidden = card.querySelector(".term-def").classList.contains("hidden");
+        setCardState(card, isHidden);
+      });
+      card.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          const isHidden = card.querySelector(".term-def").classList.contains("hidden");
+          setCardState(card, isHidden);
+        }
+      });
+    });
+
+    toggleAllBtn.addEventListener("click", () => {
+      allRevealed = !allRevealed;
+      termCards.forEach(c => setCardState(c, allRevealed));
+      toggleAllBtn.textContent = allRevealed ? "Hide All Definitions" : "Reveal All Definitions";
+    });
+
+    document.querySelectorAll(".audio-btn").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(btn.dataset.word);
+          u.lang = "en-US";
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        }
+      });
+    });
+
+    // 10. SPEAKER NOTES DRAWER & KEYBOARD SHORTCUTS
+    const drawer = document.getElementById("notesDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+
+    function setDrawer(open) {
+      drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+    }
+
+    document.getElementById("notesBtn").addEventListener("click", () => setDrawer(true));
+    document.getElementById("closeNotes").addEventListener("click", () => setDrawer(false));
+    backdrop.addEventListener("click", () => setDrawer(false));
+
+    document.addEventListener("keydown", e => {
+      if (e.target.isContentEditable) return;
+      if (e.key === "Escape") setDrawer(false);
+      if (e.key.toLowerCase() === "n") setDrawer(!drawer.classList.contains("open"));
+      if (e.key === "1") addVote("online");
+      if (e.key === "2") addVote("traditional");
+      if (e.key === "3") addVote("blended");
+    });
+  </script>
+</body>
+</html>
